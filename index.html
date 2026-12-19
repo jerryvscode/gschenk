@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fce8ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sparschwein">
+  <title>Gift yourself</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header>
+      <div class="pig" aria-hidden="true">🐷</div>
+      <h1>Sparschwein</h1>
+      <p>Gönn dir was</p>
+    </header>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Dein wöchentlicher Betrag</h2>
+      <form id="savings-form">
+        <label for="amount">Betrag / Nummer eingeben</label>
+        <input id="amount" name="amount" type="number" inputmode="decimal"
+               min="0.01" step="any" placeholder="z. B. 2" required>
+        <button id="add-button" type="submit">Kalendertermine erstellen</button>
+      </form>
+      <p id="status-message" class="status hidden" role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="hint">Es werden vier Termine mit einer Erinnerung zum Ereigniszeitpunkt vorbereitet.</p>
+  </main>
+  <script src="./app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => {
+          console.error("Service Worker konnte nicht registriert werden:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
